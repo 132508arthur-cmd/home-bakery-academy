@@ -22,6 +22,22 @@ main{width:min(920px,calc(100% - 30px));margin:25px auto 55px;display:grid;grid-
 .small{font-size:10px;color:#a68d94;line-height:1.6;margin-top:16px}
 @media(max-width:700px){main{grid-template-columns:1fr;margin:10px auto 30px}.visual{min-height:180px;padding:22px}.visual h1{font-size:28px;max-width:400px}.visual p{display:none}.panel{padding:24px;min-height:540px}.question{font-size:27px}header{padding:17px 20px}}
 </style>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1793326498531622');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1793326498531622&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel -->
+
 </head>
 <body>
 <header><a class="brand" href="sales.html" style="text-decoration:none;color:inherit">Home Bakery Academy<small>BAKE · SELL · EARN EXTRA</small></a><a class="back" href="sales.html">Skip quiz →</a></header>
@@ -66,6 +82,7 @@ function render(){
 $("prev").onclick=()=>{if(step>0){step--;render()}};
 $("next").onclick=()=>{if(answers[step]===undefined)return;if(step<3){step++;render()}else{showResult()}};
 function showResult(){
+ if(typeof fbq==='function'){fbq('trackCustom','QuizComplete',{content_name:'Home Bakery Academy Quiz'});}
  $("questionArea").style.display="none";$("controls").style.display="none";$("result").style.display="block";$("fill").style.width="100%";$("count").textContent="COMPLETE";
  const focus=answers[2];
  const titles=["Start with a few easy-to-practice recipes","Get comfortable with the numbers","Learn how to present your cookies","Create a simple order routine"];
