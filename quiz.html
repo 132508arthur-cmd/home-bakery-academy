@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff4f8">
+<title>Find Your Cookie Side-Income Starting Point | Home Bakery Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#56382f;--muted:#876e69;--rose:#d65391;--pink:#f5c4d9;--lilac:#eee8ff;--cream:#fff9f6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 10%,#f8dce9,transparent 32%),linear-gradient(135deg,#fff9f6,#f1eaff);font-family:'DM Sans',sans-serif;color:var(--ink);display:flex;flex-direction:column}
+header{padding:22px max(20px,calc((100vw - 1040px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font:700 19px 'Playfair Display'}.brand small{display:block;font:800 9px 'DM Sans';letter-spacing:2px;color:var(--rose);margin-top:5px}.back{font-size:12px;font-weight:700;color:#9b5477;text-decoration:none}
+main{width:min(920px,calc(100% - 30px));margin:25px auto 55px;display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;align-items:stretch}
+.visual{border-radius:27px;min-height:550px;background:linear-gradient(180deg,#442a38a8,#442a3850),url('https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1100&q=90') center/cover;display:flex;align-items:end;padding:30px;color:#fff;box-shadow:0 20px 55px #5c2b451c}
+.visual h1{font:600 38px/1.08 'Playfair Display';margin:0 0 12px}.visual p{font-size:13px;line-height:1.7;color:#fff0f5;margin:0}
+.panel{background:#fffdfc;border:1px solid #f2dce6;border-radius:27px;padding:34px;box-shadow:0 20px 55px #5c2b4512;display:flex;flex-direction:column;min-height:550px}
+.topline{display:flex;justify-content:space-between;align-items:center;color:#a65a7d;font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.track{height:7px;background:#f4e5eb;border-radius:20px;margin:14px 0 28px;overflow:hidden}.fill{height:100%;width:25%;background:linear-gradient(90deg,#c84683,#efa3c5);border-radius:20px;transition:width .25s}
+.kicker{color:var(--rose);font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.question{font:600 30px/1.15 'Playfair Display';margin:10px 0 9px}.helper{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 22px}
+.options{display:grid;gap:10px}.option{border:1px solid #eddce4;border-radius:14px;background:#fff;padding:15px 16px;text-align:left;font:700 13px 'DM Sans';color:var(--ink);cursor:pointer;transition:.18s}.option:hover,.option.selected{border-color:#d65391;background:#fff0f6;box-shadow:0 8px 20px #c94c8312}.option span{display:block;font-size:10px;font-weight:500;color:#9a7e87;margin-top:4px}
+.controls{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:24px}.prev{border:0;background:transparent;color:#9a7e87;font-weight:700;cursor:pointer;padding:12px}.next{border:0;border-radius:12px;background:linear-gradient(110deg,#c83f7c,#e987b3);color:#fff;font-weight:800;padding:14px 22px;cursor:pointer;box-shadow:0 10px 24px #c83f7c30}.next:disabled{opacity:.4;cursor:not-allowed}
+.result{display:none}.result .question{font-size:34px}.result-card{background:linear-gradient(130deg,#fff0f6,#f0eaff);border:1px solid #f0d9e6;border-radius:18px;padding:20px;margin:18px 0}.result-card b{font:600 20px 'Playfair Display'}.result-card p{font-size:12px;line-height:1.7;color:var(--muted);margin-bottom:0}
+.small{font-size:10px;color:#a68d94;line-height:1.6;margin-top:16px}
+@media(max-width:700px){main{grid-template-columns:1fr;margin:10px auto 30px}.visual{min-height:180px;padding:22px}.visual h1{font-size:28px;max-width:400px}.visual p{display:none}.panel{padding:24px;min-height:540px}.question{font-size:27px}header{padding:17px 20px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="sales.html" style="text-decoration:none;color:inherit">Home Bakery Academy<small>BAKE · SELL · EARN EXTRA</small></a><a class="back" href="sales.html">Skip quiz →</a></header>
+<main>
+<section class="visual"><div><h1>A little extra income can start with one simple idea.</h1><p>Answer four quick questions. We'll point you toward a practical first step for exploring cookie sales from home.</p></div></section>
+<section class="panel" id="quiz">
+<div class="topline"><span>YOUR QUICK START QUIZ</span><span id="count">QUESTION 1 OF 4</span></div>
+<div class="track"><div class="fill" id="fill"></div></div>
+<div id="questionArea">
+<div class="kicker" id="kicker">LET'S FIND YOUR STARTING POINT</div>
+<h2 class="question" id="question">What would extra income from home help you with most?</h2>
+<p class="helper" id="helper">Choose the answer that feels closest to your situation.</p>
+<div class="options" id="options"></div>
+</div>
+<div class="result" id="result">
+<div class="kicker">YOUR STARTING POINT</div>
+<h2 class="question">You don't need to figure everything out today.</h2>
+<p class="helper">A practical first step is to learn a small menu, understand your costs and get comfortable taking simple orders.</p>
+<div class="result-card"><b id="resultTitle">Start simple and build confidence</b><p id="resultText">Begin with a few familiar cookie flavors and learn the basics before investing in lots of supplies.</p></div>
+<a class="next" style="display:block;text-align:center;text-decoration:none" href="sales.html">SHOW ME THE RECIPES & TOOLS →</a>
+<p class="small">This quiz is for guidance only. It does not predict earnings or guarantee customers, sales or profit.</p>
+</div>
+<div class="controls" id="controls"><button class="prev" id="prev" disabled>← Back</button><button class="next" id="next" disabled>CONTINUE →</button></div>
+</section>
+</main>
+<script>
+const questions=[
+{q:"What would extra income from home help you with most?",h:"Choose the answer that feels closest to your situation.",o:[["Help with everyday expenses","A little more room in the monthly budget."],["Save for something important","Work toward a personal goal."],["Have more flexibility","Explore something I can do around my schedule."],["Try a small side project","See whether selling cookies could suit me."]]},
+{q:"How much baking experience do you have?",h:"There is no wrong answer. The lessons start with practical basics.",o:[["I'm a beginner","I want clear instructions to follow."],["I bake for family and friends","I'd like to learn how to prepare cookies consistently."],["I already bake quite often","I want to learn pricing and taking orders."],["I've sold a few things before","I want to organize my process better."]]},
+{q:"What feels like your biggest question right now?",h:"Pick the thing you'd most like help understanding.",o:[["Which cookies should I make?","I need a few recipes to start with."],["How much should I charge?","I want to understand ingredients and costs."],["How do I find customers?","I need help presenting my offer."],["How do I keep orders organized?","I want a simple way to track requests."]]},
+{q:"How would you prefer to get started?",h:"Think about a first step that feels realistic for you.",o:[["Small batches in my free time","Start with a few recipes and practice."],["A simple menu to offer people I know","Learn how to prepare and price a few favorites."],["Learn the basics before I sell","Understand the process at my own pace."],["Improve something I'm already doing","Use tools to make pricing and orders clearer."]]}
+];
+let step=0;const answers=[];
+const $=id=>document.getElementById(id);
+function render(){
+ const q=questions[step];$("count").textContent="QUESTION "+(step+1)+" OF 4";$("fill").style.width=((step+1)*25)+"%";
+ $("kicker").textContent=["LET'S FIND YOUR STARTING POINT","YOUR EXPERIENCE","WHAT YOU WANT TO LEARN","YOUR FIRST STEP"][step];
+ $("question").textContent=q.q;$("helper").textContent=q.h;$("options").innerHTML="";
+ q.o.forEach((a,i)=>{const b=document.createElement("button");b.className="option"+(answers[step]===i?" selected":"");b.innerHTML=a[0]+'<span>'+a[1]+'</span>';b.onclick=()=>{answers[step]=i;render()};$("options").appendChild(b)});
+ $("prev").disabled=step===0;$("next").disabled=answers[step]===undefined;$("next").textContent=step===3?"SEE MY STARTING POINT →":"CONTINUE →";
+}
+$("prev").onclick=()=>{if(step>0){step--;render()}};
+$("next").onclick=()=>{if(answers[step]===undefined)return;if(step<3){step++;render()}else{showResult()}};
+function showResult(){
+ $("questionArea").style.display="none";$("controls").style.display="none";$("result").style.display="block";$("fill").style.width="100%";$("count").textContent="COMPLETE";
+ const focus=answers[2];
+ const titles=["Start with a few easy-to-practice recipes","Get comfortable with the numbers","Learn how to present your cookies","Create a simple order routine"];
+ const texts=[
+ "Choose a small group of familiar flavors, practice them and learn what ingredients and tools each batch needs.",
+ "Use a cost calculator to estimate ingredients and packaging before deciding what to charge. Your own costs and local market matter.",
+ "Start with a clear, simple menu and learn how to describe your cookies, communicate details and reach potential customers.",
+ "Keep customer names, cookie choices, quantities and pickup dates in one place so requests are easier to follow."
+ ];
+ $("resultTitle").textContent=titles[focus];$("resultText").textContent=texts[focus];
+}
+render();
+</script>
+</body></html>
